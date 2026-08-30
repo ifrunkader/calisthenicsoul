@@ -1,10 +1,12 @@
 'use client';
 
 import { useAuth } from '@/contexts/AuthContext';
-import { Button } from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button'
+import { useRouter } from 'next/navigation';
 
 export default function DashboardPage() {
   const { user, logout } = useAuth();
+  const router = useRouter();
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -83,7 +85,7 @@ export default function DashboardPage() {
             <div className="text-center py-8">
               <span className="text-4xl mb-4 block">💪</span>
               <p className="text-gray-600 mb-4">Ready to start your training journey?</p>
-              <Button className="w-full">
+              <Button className="w-full" onClick={() => router.push('/workouts')}>
                 Start Workout
               </Button>
             </div>

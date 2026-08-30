@@ -3,6 +3,7 @@ package models
 import (
 	"database/sql/driver"
 	"encoding/json"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -96,6 +97,16 @@ func (a *StringArray) Scan(value interface{}) error {
 	case []byte:
 		return json.Unmarshal(v, a)
 	case string:
+		// Handle PostgreSQL array format like "{chest,shoulders,triceps}"
+		if strings.HasPrefix(v, "{") && strings.HasSuffix(v, "}") {
+			content := v[1 : len(v)-1]
+			if content == "" {
+				*a = StringArray{}
+				return nil
+			}
+			*a = strings.Split(content, ",")
+			return nil
+		}
 		return json.Unmarshal([]byte(v), a)
 	default:
 		*a = StringArray{}
